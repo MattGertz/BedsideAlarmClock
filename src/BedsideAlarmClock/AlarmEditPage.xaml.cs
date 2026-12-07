@@ -222,6 +222,7 @@ public partial class AlarmEditPage : ContentPage
             var updated = AlarmPresentation.Copy(_original);
             updated.Hour = _hour;
             updated.Minute = _minute;
+            updated.Enabled = true;
             updated.IsRepeating = _isRepeating;
             updated.Days = _isRepeating ? _days : AlarmDays.None;
             updated.Label = (LabelEntry.Text ?? "").Trim();
