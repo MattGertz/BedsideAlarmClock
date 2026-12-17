@@ -1,3 +1,5 @@
+using BedsideAlarmClock.Noise;
+
 namespace BedsideAlarmClock;
 
 internal static class ClockSettings
@@ -8,9 +10,15 @@ internal static class ClockSettings
     public const string ShowNextAlarmKey = "clock.showNextAlarm";
     public const string ClockFontKey = "clock.font";
     public const string ClockColorKey = "clock.color";
+    public const string NoiseTypeKey = "noise.type";
 
     public static readonly string[] ClockFonts = ["Sans serif", "Serif", "Monospace"];
     public static readonly string[] ClockColors = ["Grey", "Red", "Amber", "Green", "Blue"];
+    public static readonly NoiseType[] NoiseTypes =
+        [NoiseType.Brown, NoiseType.Pink, NoiseType.White, NoiseType.Blue, NoiseType.Violet, NoiseType.Green];
+
+    public static NoiseType ReadNoiseType(string value) =>
+        Enum.TryParse<NoiseType>(value, out var type) && Enum.IsDefined(type) ? type : NoiseType.Brown;
     private static readonly (string Time, string Date) GreyColorValues = ("#D8D8D8", "#858585");
 
     public static (string Time, string Date) ColorValues(string color) => color switch

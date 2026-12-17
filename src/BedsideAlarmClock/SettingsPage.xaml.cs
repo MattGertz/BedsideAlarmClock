@@ -17,12 +17,16 @@ public partial class SettingsPage : ContentPage
         var savedColor = Preferences.Default.Get(ClockSettings.ClockColorKey, ClockSettings.ClockColors[0]);
         var colorIndex = Array.IndexOf(ClockSettings.ClockColors, savedColor);
         ClockColorPicker.SelectedIndex = colorIndex >= 0 ? colorIndex : 0;
+        NoiseTypePicker.ItemsSource = ClockSettings.NoiseTypes;
+        var noiseType = ClockSettings.ReadNoiseType(Preferences.Default.Get(ClockSettings.NoiseTypeKey, "Brown"));
+        NoiseTypePicker.SelectedIndex = Array.IndexOf(ClockSettings.NoiseTypes, noiseType);
         Use24HourTimeSwitch.Toggled += On24HourTimeToggled;
         ShowSecondsSwitch.Toggled += OnShowSecondsToggled;
         ShowDateSwitch.Toggled += OnShowDateToggled;
         ShowNextAlarmSwitch.Toggled += OnShowNextAlarmToggled;
         ClockFontPicker.SelectedIndexChanged += OnClockFontChanged;
         ClockColorPicker.SelectedIndexChanged += OnClockColorChanged;
+        NoiseTypePicker.SelectedIndexChanged += OnNoiseTypeChanged;
     }
 
     protected override void OnAppearing()
@@ -95,5 +99,13 @@ public partial class SettingsPage : ContentPage
         {
             Preferences.Default.Set(ClockSettings.ClockColorKey, ClockSettings.ClockColors[ClockColorPicker.SelectedIndex]);
         }
+    }
+
+    private void OnNoiseTypeChanged(object? sender, EventArgs e)
+    {
+        if (NoiseTypePicker.SelectedIndex < 0) return;
+        var type = ClockSettings.NoiseTypes[NoiseTypePicker.SelectedIndex];
+        Preferences.Default.Set(ClockSettings.NoiseTypeKey, type.ToString());
+        Platforms.Android.NoisePlaybackService.SetNoiseType(type);
     }
 }

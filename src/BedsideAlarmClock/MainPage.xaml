@@ -64,6 +64,12 @@
                                HorizontalOptions="End"
                                VerticalOptions="End"
                                IsVisible="False">
+            <ImageButton x:Name="NoiseButton"
+                         Source="noise_off.png"
+                         Style="{StaticResource ClockNavigationButtonStyle}"
+                         Clicked="OnNoiseClicked"
+                         SemanticProperties.Description="Noise off"
+                         SemanticProperties.Hint="Start noise" />
             <ImageButton Source="alarm_button.png"
                          Style="{StaticResource ClockNavigationButtonStyle}"
                          Clicked="OnAlarmsClicked"

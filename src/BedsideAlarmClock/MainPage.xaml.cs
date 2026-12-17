@@ -64,6 +64,9 @@ public partial class MainPage : ContentPage
         _clockActive = true;
         AlarmPlaybackService.AlarmStateChanged -= OnAlarmStateChanged;
         AlarmPlaybackService.AlarmStateChanged += OnAlarmStateChanged;
+        NoisePlaybackService.StateChanged -= OnNoiseStateChanged;
+        NoisePlaybackService.StateChanged += OnNoiseStateChanged;
+        UpdateNoiseButton();
         var font = Preferences.Default.Get(ClockSettings.ClockFontKey, ClockSettings.ClockFonts[0]);
         TimeLabel.FontFamily = ClockSettings.FontFamily(font);
         var color = Preferences.Default.Get(ClockSettings.ClockColorKey, ClockSettings.ClockColors[0]);
@@ -87,6 +90,7 @@ public partial class MainPage : ContentPage
         _clockActive = false;
         _nextAlarmVersion++;
         AlarmPlaybackService.AlarmStateChanged -= OnAlarmStateChanged;
+        NoisePlaybackService.StateChanged -= OnNoiseStateChanged;
         HideClockControls();
         _clockTimer.Stop();
         _pixelShiftTimer.Stop();
@@ -187,6 +191,36 @@ public partial class MainPage : ContentPage
         RenderAlarmControls();
         _ = RefreshNextAlarmAsync();
     });
+
+    private void OnNoiseStateChanged() => Dispatcher.Dispatch(UpdateNoiseButton);
+
+    private void UpdateNoiseButton()
+    {
+        var enabled = NoisePlaybackService.IsEnabled;
+        NoiseButton.Source = enabled ? "noise_on.png" : "noise_off.png";
+        SemanticProperties.SetDescription(NoiseButton, enabled ? "Noise on" : "Noise off");
+        SemanticProperties.SetHint(NoiseButton, enabled ? "Stop noise" : "Start noise");
+        NoiseButton.IsEnabled = true;
+    }
+
+    private async void OnNoiseClicked(object? sender, EventArgs e)
+    {
+        try
+        {
+            var context = global::Android.App.Application.Context;
+            NoiseButton.IsEnabled = false;
+            if (NoisePlaybackService.IsEnabled)
+                NoisePlaybackService.Stop(context);
+            else
+                NoisePlaybackService.Start(context);
+        }
+        catch (Exception ex)
+        {
+            UpdateNoiseButton();
+            global::Android.Util.Log.Error("BedsideNoise", $"Could not control noise: {ex}");
+            await DisplayAlertAsync("Unable to control noise", ex.Message, "OK");
+        }
+    }
 
     private async Task<bool> RefreshNextAlarmAsync()
     {

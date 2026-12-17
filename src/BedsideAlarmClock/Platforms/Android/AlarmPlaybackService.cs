@@ -302,6 +302,7 @@ public sealed class AlarmPlaybackService : Service, AudioManager.IOnAudioFocusCh
 
     private void NotifyAlarmStateChanged()
     {
+        NoisePlaybackService.AlarmStateChanged();
         ActiveAlarmsChanged?.Invoke();
         AlarmStateChanged?.Invoke();
     }

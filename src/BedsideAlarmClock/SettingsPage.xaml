@@ -81,6 +81,18 @@
                     Style="{StaticResource SettingsPickerStyle}"
                     SemanticProperties.Description="Clock and date color" />
         </VerticalStackLayout>
+        <VerticalStackLayout Spacing="4">
+            <Label Text="Noise type"
+                   FontSize="18"
+                   Style="{StaticResource SettingsPrimaryLabelStyle}" />
+            <Label Text="Green noise emphasizes mid-range frequencies"
+                   FontSize="14"
+                   Style="{StaticResource SettingsSecondaryLabelStyle}" />
+            <Picker x:Name="NoiseTypePicker"
+                    Title="Select a noise type"
+                    Style="{StaticResource SettingsPickerStyle}"
+                    SemanticProperties.Description="Noise type" />
+        </VerticalStackLayout>
         <VerticalStackLayout Spacing="8">
             <Label Text="Alarm permissions" FontSize="18" Style="{StaticResource SettingsPrimaryLabelStyle}" />
             <Label x:Name="AlarmPermissionStatus" FontSize="14" Style="{StaticResource SettingsStatusLabelStyle}" />

@@ -17,6 +17,8 @@
   <ItemGroup>
     <Compile Include="..\..\src\BedsideAlarmClock\Display\DisplayMath.cs" Link="DisplayMath.cs" />
     <Compile Include="..\..\src\BedsideAlarmClock\ClockSettings.cs" Link="ClockSettings.cs" />
+    <Compile Include="..\..\src\BedsideAlarmClock\Noise\NoiseGenerator.cs" Link="NoiseGenerator.cs" />
+    <Compile Include="..\..\src\BedsideAlarmClock\Noise\NoisePlaybackState.cs" Link="NoisePlaybackState.cs" />
     <Using Include="Xunit" />
   </ItemGroup>
 

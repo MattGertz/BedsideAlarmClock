@@ -100,6 +100,14 @@ Reference: [Android 14 behavior changes](https://developer.android.com/about/ver
 
 Alarm audio must continue when the app UI is not foregrounded. Use Android alarm audio attributes/focus behavior and an Android foreground service started for the ringing interval, with the foreground-service type and permissions appropriate for the selected target SDK. The service must stop promptly on dismiss/snooze and handle audio interruptions. Test background-start behavior on supported Android versions rather than assuming a service can always be launched.
 
+Nighttime noise uses a separate media-playback foreground service with a partial
+wake lock and Android media audio focus. Noise is generated locally and its type
+is persisted; the on/off state is not restored after process termination. The
+alarm service explicitly silences noise while it is active rather than relying
+on Android audio focus alone. Noise resumes only when the alarm service has
+finished and media focus is available. The foreground notification offers a
+stop action.
+
 Reference: [Foreground services](https://developer.android.com/develop/background-work/services/fgs).
 
 ### Recovery and operating-system limits
